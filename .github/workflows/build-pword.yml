@@ -1,0 +1,71 @@
+name: Build pWord for Windows
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 15
+    steps:
+      - name: Check out pWord and its dependencies
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        # The repository also tracks pword4/pword/pWord.cs with a lowercase w.
+        # Match only the canonical pWord4 directory during sparse checkout.
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.ignoreCase
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          path: src
+          persist-credentials: false
+          sparse-checkout: |
+            pWord4/pword
+            pWord4/LeftRight
+            pWord4/pWordLib
+            pWord4/pWord4/packages
+            pWord4/pWord4/DependencyValidation1
+
+      - name: Set up Visual Studio MSBuild
+        uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3
+
+      - name: Restore packages and build the Windows Forms app
+        shell: pwsh
+        # The legacy project references both the tracked packages and ..\..\..\packages.
+        # Checking out under src keeps that second directory inside the workspace.
+        run: |
+          msbuild src\pWord4\pword\myPword.csproj -restore -target:Build `
+            -p:RestorePackagesConfig=true `
+            "-p:RestoreSources=$env:GITHUB_WORKSPACE\src\pWord4\pWord4\packages" `
+            "-p:RestoreRepositoryPath=$env:GITHUB_WORKSPACE\packages" `
+            -p:Configuration=Release -p:Platform=AnyCPU `
+            -p:GenerateManifests=false -verbosity:minimal
+
+      - name: Verify runtime files
+        shell: pwsh
+        run: |
+          $output = 'src\pWord4\pword\bin\Release'
+          foreach ($file in 'myPword.exe', 'myPword.exe.config', 'LeftRight.dll', 'pWordLib.dll', 'Newtonsoft.Json.dll', 'icons\PW.ico') {
+            $path = Join-Path $output $file
+            if (!(Test-Path -LiteralPath $path -PathType Leaf)) {
+              throw "Missing runtime file: $path"
+            }
+          }
+
+      - name: Upload pWord Release build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pWord-Windows-Release
+          if-no-files-found: error
+          path: |
+            src/pWord4/pword/bin/Release/myPword.exe
+            src/pWord4/pword/bin/Release/myPword.exe.config
+            src/pWord4/pword/bin/Release/*.dll
+            src/pWord4/pword/bin/Release/icons/**/*.ico

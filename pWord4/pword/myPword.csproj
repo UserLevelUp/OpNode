@@ -227,6 +227,7 @@
     <Compile Include="pWord.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="PWordJson.cs" />
     <Compile Include="pWordSettings.cs" />
     <Compile Include="pWordSettings.Designer.cs">
       <AutoGen>True</AutoGen>

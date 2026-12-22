@@ -92,6 +92,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Interfaces\ITestableNode.cs" />
+    <Compile Include="PWordJsonTests.cs" />
     <Compile Include="pNodeTests.cs" />
     <Compile Include="pWordSettings.Designer.cs">
       <DependentUpon>pWordSettings.settings</DependentUpon>

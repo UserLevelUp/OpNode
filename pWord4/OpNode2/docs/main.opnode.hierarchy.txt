@@ -1,0 +1,66 @@
+main
+└── opnode
+    ├── document.cs
+    │   ├── protection.cs
+    │   │   ├── readme.md
+    │   │   └── test.cs
+    │   ├── pwd.cs
+    │   │   ├── writer.cs
+    │   │   │   └── test.cs
+    │   │   └── test.cs
+    │   ├── recovery.cs
+    │   │   └── test.cs
+    │   └── test.cs
+    ├── hierarchy.txt
+    ├── inventory
+    │   └── readme.md
+    ├── node.cs
+    │   ├── math.cs
+    │   │   ├── results.csv
+    │   │   ├── todo.md
+    │   │   ├── compatibility
+    │   │   │   └── test.cs
+    │   │   ├── minus
+    │   │   │   └── test.cs
+    │   │   └── test.cs
+    │   └── test.cs
+    ├── readme.md
+    ├── verification
+    │   └── readme.md
+    ├── contracts
+    │   ├── basicnodeoperation.cs
+    │   ├── basicopnode.cs
+    │   ├── inodeattributes.cs
+    │   ├── inodecontainer.cs
+    │   ├── inodedata.cs
+    │   ├── inodenamespace.cs
+    │   │   └── test.cs
+    │   ├── inodeoperations.cs
+    │   ├── inodesearchable.cs
+    │   ├── iopnode.cs
+    │   └── test.cs
+    ├── json.cs
+    │   ├── compatibility
+    │   │   └── test.cs
+    │   └── test.cs
+    ├── xml.cs
+    │   ├── import
+    │   │   └── test.cs
+    │   └── test.cs
+    └── app.cs
+        ├── autosave.cs
+        │   └── test.cs
+        ├── edit.cs
+        │   └── test.cs
+        ├── files.cs
+        │   └── test.cs
+        ├── menu.cs
+        │   ├── minus
+        │   │   └── test.cs
+        │   └── test.cs
+        ├── passphrase.cs
+        │   └── test.cs
+        ├── style.cs
+        │   └── test.cs
+        └── window.cs
+            └── test.cs

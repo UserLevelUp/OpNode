@@ -1,5 +1,3 @@
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
 using pWordLib;
 using pWordLib.dat;
 using pWordLib.dat.math;
@@ -426,6 +424,7 @@ namespace myPword
         public MenuItem menuItem90;
         /*private*/
         public MenuItem menuItemExportJson;
+        public MenuItem menuItemExportJsonRough;
         /*private*/
         public ToolBarButton toolBarSearch;
         /*private*/
@@ -555,6 +554,7 @@ namespace myPword
             this.menuItemExportToXmlHtml = new System.Windows.Forms.MenuItem();
             this.menuItem85 = new System.Windows.Forms.MenuItem();
             this.menuItemExportJson = new System.Windows.Forms.MenuItem();
+            this.menuItemExportJsonRough = new System.Windows.Forms.MenuItem();
             this.mnuImportXML = new System.Windows.Forms.MenuItem();
             this.mnuImportNodeXML = new System.Windows.Forms.MenuItem();
             this.menuItemImportJSON = new System.Windows.Forms.MenuItem();
@@ -931,7 +931,8 @@ namespace myPword
             this.menuItem34.MenuItems.AddRange(new System.Windows.Forms.MenuItem[] {
             this.menuItemExportToXmlHtml,
             this.menuItem85,
-            this.menuItemExportJson});
+            this.menuItemExportJson,
+            this.menuItemExportJsonRough});
             this.menuItem34.Text = "Export Node";
             // 
             // menuItemExportToXmlHtml
@@ -950,9 +951,15 @@ namespace myPword
             // menuItemExportJson
             // 
             this.menuItemExportJson.Index = 2;
-            this.menuItemExportJson.Text = "to JSON";
+            this.menuItemExportJson.Text = "Export to JSON";
             this.menuItemExportJson.Click += new System.EventHandler(this.menuItemExportJson_Click);
             // 
+            // menuItemExportJsonRough
+            //
+            this.menuItemExportJsonRough.Index = 3;
+            this.menuItemExportJsonRough.Text = "Export to JSON rough";
+            this.menuItemExportJsonRough.Click += new System.EventHandler(this.menuItemExportJsonRough_Click);
+            //
             // mnuImportXML
             // 
             this.mnuImportXML.Index = 15;
@@ -1815,9 +1822,8 @@ namespace myPword
             // 
             // saveFileDialogJSON
             // 
-            this.saveFileDialogJSON.Filter = "JSON format|*.json|JSON format|*.json|All Files|*.*";
-            this.saveFileDialogJSON.Title = "Save As JSON";
-            this.saveFileDialogJSON.FileOk += new System.ComponentModel.CancelEventHandler(this.saveFileDialogJSON_FileOk);
+            this.saveFileDialogJSON.Filter = "JSON files (*.json)|*.json|All files (*.*)|*.*";
+            this.saveFileDialogJSON.DefaultExt = "json";
             // 
             // notifyIcon2
             // 
@@ -1890,7 +1896,7 @@ namespace myPword
             this.MinimumSize = new System.Drawing.Size(270, 183);
             this.Name = "pWord";
             this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
-            this.Text = "0_0_6B";
+            this.Text = "0_0_6C";
             this.TopMost = ((bool)(configurationAppSettings.GetValue("pWord.TopMost", typeof(bool))));
             this.Deactivate += new System.EventHandler(this.pWord_Deactivate);
             this.Load += new System.EventHandler(this.pWord_Load);
@@ -2354,92 +2360,9 @@ namespace myPword
                         //swFromFile.Close();
                         System.Diagnostics.Process.Start(filenameHTML);
                     }
-                    else if (filenameJSON != null)
+                    else if (!string.IsNullOrEmpty(filenameJSON))
                     {
-                        if (exportMode == ExportMode.treeview)
-                        {
-                            xml.Clear();  // clear out contents first.
-                                          //CallRecursive(xmlNode);
-                                          // xmlNode = (pNode)treeView1.SelectedNode;  // this assinged xmlNode to the selected node
-                                          //menuItemToHTML_Click(sender, new EventArgs());
-                        }
-                        else if (exportMode == ExportMode.pNode)
-                        {
-                            xml.Clear(); // clear out contents first.
-                                         //CallRecursive(xmlNode);
-
-                            try
-                            {
-                                this.exportMode = ExportMode.pNode;  // what am I exporting?  A pNode
-                                xml.Clear();  // clear out contents first.
-
-                                //this.xmlNode = (pNode)treeView1.SelectedNode;  // xmlNode is what is being exported to xml
-                                this.xmlIndex = treeView1.SelectedNode.Index; // xmlIndex is the SelectedNodes index
-                                this.menuItem21.Enabled = true; // MenuItem21 is enabled... Todo: rename menuItem21
-                                this.menuItem31.Enabled = true;  // MneuItem21 is enabled... Todo: rename menuItem31
-                                this.nodeIndex = treeView1.SelectedNode.Index; // nodeInex is now equal to xmlIndex?
-                                this.statusBar1.Text = "Export Node JSON Mode";
-                                //CallRecursive(xmlNode);  // disabled CallRecursive here... need to fix Call recursive
-                                // ToDo: fix CallRecursive(xmlNode)
-
-                                var xdoc = ((pNode)treeView1.SelectedNode).CallRecursive(xmlNode);  // treeview1 is a pView
-
-                                if (xdoc != null)
-                                {
-                                    // convert xdoc to JSON
-                                    string json = "";
-
-                                    // use JsonSerializer to convert xdoc to json with options
-
-                                    json = JsonConvert.SerializeXmlNode(xdoc, Newtonsoft.Json.Formatting.Indented, false);
-                                    File.WriteAllText(filenameJSON, json);
-                                    //xdoc.Save(filenameHTML);
-                                    xdoc.RemoveAll();
-                                    xdoc = null;
-                                    this.filenameHTML = null;
-                                    this.saveFileDialogJSON.FileName = filenameJSON;
-                                    this.saveFileDialogJSON.Title = "Save the NODE to JSON";
-                                    this.toolBarView.Enabled = true;
-                                }
-
-                                else
-                                {
-                                    MessageBox.Show("The export was not able to save b/c it was empty.");
-                                }
-
-
-                            }
-                            catch (Exception f)
-                            {
-                                MessageBox.Show("You had an error while exporting to XML. " + f.Message, "SAVE ERROR", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Warning);
-                            }
-
-
-
-                        }
-
-
-                        //StreamWriter swFromFile = new StreamWriter(filenameHTML);
-
-                        //swFromFile.WriteLine("<?xml version=\"1.0\" encoding=\"utf-8\" ?>");
-                        //for (int i = 0; i < xml.Count; i++)
-                        //{
-                        //    swFromFile.Write(xml[i]);
-                        //}
-                        //swFromFile.Flush();
-                        //swFromFile.Close();
-                        if (filenameHTML != null)
-                        {
-                            System.Diagnostics.Process.Start(filenameHTML);
-                        }
-                        else if (filenameJSON != null)
-                        {
-                            System.Diagnostics.Process.Start(filenameJSON);
-                        }
-                        else
-                        {
-                            MessageBox.Show("You must first export a NODE to XML or HTM or JSON");
-                        }
+                        System.Diagnostics.Process.Start(filenameJSON);
                     }
                 }
                 else if (e.Button == this.toolBarXML)
@@ -3227,82 +3150,46 @@ namespace myPword
         /*private*/
         public void menuItemExportJson_Click(object sender, EventArgs e)
         {
+            ExportJson(JsonExportFormat.Json);
+        }
+
+        private void menuItemExportJsonRough_Click(object sender, EventArgs e)
+        {
+            ExportJson(JsonExportFormat.JsonRough);
+        }
+
+        private void ExportJson(JsonExportFormat format)
+        {
+            var selected = treeView1.SelectedNode as pNode;
+            if (selected == null)
+                return;
 
             try
             {
-                this.exportMode = ExportMode.treejson;  // what am I exporting?  A pNode
-                xml.Clear();  // clear out contents first.
+                string label = format == JsonExportFormat.JsonRough ? "JSON rough" : "JSON";
+                saveFileDialogJSON.FileName = filenameJSON;
+                saveFileDialogJSON.Title = "Export to " + label;
+                if (saveFileDialogJSON.ShowDialog() != DialogResult.OK)
+                    return;
 
-                //this.xmlNode = (pNode)treeView1.SelectedNode;  // xmlNode is what is being exported to xml
-                this.xmlIndex = treeView1.SelectedNode.Index; // xmlIndex is the SelectedNodes index
-                this.menuItem21.Enabled = true; // MenuItem21 is enabled... Todo: rename menuItem21
-                this.menuItem31.Enabled = true;  // MneuItem21 is enabled... Todo: rename menuItem31
-                this.nodeIndex = treeView1.SelectedNode.Index; // nodeInex is now equal to xmlIndex?
-                this.statusBar1.Text = "Export Node JSON Mode";
-                //CallRecursive(xmlNode);  // disabled CallRecursive here... need to fix Call recursive
-                // ToDo: fix CallRecursive(xmlNode)
-                xmlNode = null;
-                xmlNode = (pNode)treeView1.SelectedNode;
-                var xdoc = ((pNode)treeView1.SelectedNode).CallRecursive(xmlNode);  // treeview1 is a pView
-                this.saveFileDialogJSON.FileName = filenameJSON;
-                this.saveFileDialogJSON.Title = "Save the NODE to JSON";
-                this.saveFileDialogJSON.ShowDialog();
-                this.filenameJSON = this.saveFileDialogJSON.FileName;
-
-                if (this.filenameJSON != null)
-                {
-
-                    //					IFormatter formatter = new BinaryFormatter();
-                    //					Stream stream = new FileStream(this.saveFileDialog1.FileName,FileMode.Create,FileAccess.Write,FileShare.ReadWrite);
-                    //					for (int i=0; i<xml.Count;i++)
-                    //					{
-                    //						formatter.Serialize(stream, xml[i].ToString());
-                    //					}
-                    //					this.filename = this.saveFileDialog1.FileName;
-                    //					stream.Close();
-                    //					FileStream fs = new FileStream(filename,
-                    //						FileMode.CreateNew, FileAccess.Write, FileShare.None);
-
-                    //StreamWriter swFromFile = new StreamWriter(filenameHTML);
-
-                    // may not have to do this with XmlDocument
-                    //swFromFile.WriteLine("<?xml version=\"1.0\" encoding=\"utf-8\" ?>"); 
-                    //for (int i=0; i<xml.Count;i++)					
-                    //{
-                    //	swFromFile.Write(xml[i]);
-                    //	//						formatter.Serialize(stream, xml[i].ToString());
-                    //}
-                    //swFromFile.Flush();
-                    //swFromFile.Close();
-                    if (xdoc != null)
-                    {
-                        // convert xdoc to JSON
-                        string json = "";
-
-                        // use JsonSerializer to convert xdoc to json with options
-
-                        json = JsonConvert.SerializeXmlNode(xdoc, Newtonsoft.Json.Formatting.Indented, false);
-                        File.WriteAllText(filenameJSON, json);
-                        //xdoc.Save(filenameHTML);
-                        xdoc.RemoveAll();
-                        xdoc = null;
-                        this.filenameHTML = null;
-                    }
-                    else
-                    {
-                        MessageBox.Show("The export was not able to save b/c it was empty.");
-                    }
-                }
-
-                this.toolBarView.Enabled = true;
+                string json = PWordJson.Serialize(selected, format);
+                File.WriteAllText(saveFileDialogJSON.FileName, json);
+                filenameJSON = saveFileDialogJSON.FileName;
+                filenameHTML = null;
+                exportMode = ExportMode.treejson;
+                xmlNode = selected;
+                xmlIndex = nodeIndex = selected.Index;
+                menuItem21.Enabled = menuItem31.Enabled = true;
+                statusBar1.Text = "Export Node " + label + " Mode";
+                toolBarView.Enabled = true;
             }
-            catch (Exception f)
+            catch (Exception ex)
             {
-                MessageBox.Show("You had an error while exporting to JSON. " + f.Message, "SAVE ERROR", System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Warning);
+                MessageBox.Show("Error exporting to JSON. " + ex.Message, "SAVE ERROR",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
-
-
         }
+
         /*private*/
         public XmlDocument xdoc;  // xdoc will be used to quickly load the xml content into a node
                                   // the goal will be to quickly close the open dialog box.
@@ -3645,23 +3532,6 @@ namespace myPword
             }
         }
         /*private*/
-        public void saveFileDialogJSON_FileOk(object sender, System.ComponentModel.CancelEventArgs e)
-        {
-            string filenameJSON = this.saveFileDialogJSON.FileName;
-            if (filenameJSON != null)
-            {
-                StreamWriter swFromFile = new StreamWriter(filenameJSON);
-
-                //swFromFile.WriteLine("<?xml version=\"1.0\" encoding=\"utf-8\" ?>");
-                for (int i = 0; i < xml.Count; i++)
-                {
-                    swFromFile.Write(xml[i]);
-                    //						formatter.Serialize(stream, xml[i].ToString());
-                }
-                swFromFile.Flush();
-                swFromFile.Close();
-            }
-        }
         /*private*/
         public void menuItemToHTML_Click(object sender, System.EventArgs e)
         {
@@ -4521,118 +4391,43 @@ namespace myPword
         /*private*/
         public void menuItemImportJSON_Click(object sender, EventArgs e)
         {
-
-            // TODO: Move To pWordLib
-            importMode = ImportMode.treejson; // what am I exporting?  XML from previous exportNode
-                                              // I'm importing into a node that i selected using import node treexml 
-
-            // TODO: Move To pWordLib
-            xml.Clear();  // clear out contents first.
-
-            // TODO: Move To pWordLib (make pWordLib friendly)
-            this.xmlIndex = treeView1.SelectedNode.Index; // xmlIndex is the SelectedNodes index
-
-            this.menuItem21.Enabled = true; // MenuItem21 is enabled... Todo: rename menuItem21
-            this.menuItem31.Enabled = true;  // MneuItem21 is enabled... Todo: rename menuItem31
-            this.nodeIndex = treeView1.SelectedNode.Index; // nodeInex is now equal to xmlIndex?
-            this.statusBar1.Text = "Import Node JSON Mode";
-            //CallRecursive(xmlNode);  // disabled CallRecursive here... need to fix Call recursive
-            // ToDo: fix CallRecursive(xmlNode)
-
-            // TODO: Move To pWordLib (make pWordLib friendly)
-            tmpNode = (pNode)treeView1.SelectedNode;
-
-            this.openFileDialog2.ShowDialog();
-            filenameHTML = this.openFileDialog2.FileName;
-            if ((filenameHTML == null) || (filenameHTML == ""))
-            {
+            var selected = treeView1.SelectedNode as pNode;
+            if (selected == null || openFileDialog2.ShowDialog() != DialogResult.OK)
                 return;
-            }
-            else
+
+            try
             {
-                try
+                // Parse the entire file before changing the selected tree.
+                var nodes = PWordJson.Deserialize(File.ReadAllText(openFileDialog2.FileName));
+                selected.Nodes.AddRange(nodes);
+                userControl11.MasterNodes[userControl11.index] = (pNode)treeView1.Nodes[0];
+                tmpNode = selected;
+                importMode = ImportMode.treejson;
+                xmlIndex = nodeIndex = selected.Index;
+                menuItem21.Enabled = menuItem31.Enabled = true;
+                statusBar1.Text = "Import Node JSON Mode";
+
+                // check box
+                if (this.chkClear.CheckState == CheckState.Checked)
                 {
-                    using (WebClient client = new WebClient())
-                    using (Stream stream = client.OpenRead(filenameHTML))
-                    {
-                        //      byte[] buf = new byte[stream.Length];
-                        //      stream.Read(buf, 0, (int)stream.Length);
-                        xdoc = new XmlDocument();
-                        try
-                        {
-                            //xdoc.Load(stream);
-                            // load json with newton soft and convert to XmlDocument
-                            var json = File.ReadAllText(filenameHTML);
-                            //var jObject = JObject.Parse(json);
-                            var xml = JsonConvert.DeserializeXmlNode(json);
-                            xdoc.LoadXml(xml.InnerXml);
-                        }
-                        catch (Exception ex)
-                        {
-                            MessageBox.Show(ex.Message);
-                        }
-                    }
-
-                    // TODO: Move To pWordLib (make pWordLib friendly)
-                    pNode masterNode = (pNode)treeView1.Nodes[0];
-                    // now that we have the xdoc... now we need to stick it in the getNode
-                    //                pNode pn = new pNode(xdoc.ChildNodes[1].Name);
-                    //                pn.AddAttribute(xdoc.ch
-                    //                getNode.Nodes.Add(
-
-                    // TODO: Move To pWordLib (make pWordLib friendly)
-                    pNode pn = (pNode)treeView1.SelectedNode;
-                    if (treeView1.SelectedNode.Tag == null)
-                        treeView1.SelectedNode.Tag = "";
-                    pn.Tag = treeView1.SelectedNode.Tag;
-
-                    // TODO: Move To pWordLib
-                    if (xdoc != null && xdoc.Attributes != null && xdoc.Attributes.Count > 0)
-                    {
-                        foreach (XmlAttribute xmlAttr in xdoc)
-                        {
-                            pn.AddAttribute(xmlAttr.LocalName, xmlAttr.Value);
-                        }
-                    }
-
-                    // TODO: Move To pWordLib
-                    AddChildNodes(xdoc.ChildNodes, ref pn);
-
-                    treeView1.SelectedNode = pn;
-                    //                .Nodes.Add(pn);
-                    //treeView1.SelectedNode.Nodes.Add(aNode);
-                    // after adding the new node, be sure the index is updated as well... this is not necessary
-                    userControl11.MasterNodes[userControl11.index] = masterNode;
-
-                    // Change from Add Dialog to local members for adding name and value
-
-                    // check box
-                    if (this.chkClear.CheckState == CheckState.Checked)
-                    {
-                        this.txtName.Clear();
-                        this.txtObject.Clear();
-                        this.txtName.Focus();
-                    }
-                    else if (this.chkClear.CheckState == CheckState.Indeterminate)
-                    {
-                        this.txtObject.Clear();
-                        this.txtObject.Focus();
-                    }
-                    else
-                    {
-                        this.btnAdd.Focus();
-                    }
-
-					if (flag_file == true)
-					{
-						//autosave();
-					}
-				}
-				catch (Exception ex)
-				{
-					MessageBox.Show("Error occurred during JSON document load.");
-				}
-			}
+                    this.txtName.Clear();
+                    this.txtObject.Clear();
+                    this.txtName.Focus();
+                }
+                else if (this.chkClear.CheckState == CheckState.Indeterminate)
+                {
+                    this.txtObject.Clear();
+                    this.txtObject.Focus();
+                }
+                else
+                {
+                    this.btnAdd.Focus();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading JSON. " + ex.Message);
+            }
         }
 
         private void btnFileEllipsis_Click(object sender, EventArgs e)

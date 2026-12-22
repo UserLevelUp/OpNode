@@ -1,0 +1,9 @@
+# Reference inventory and review sequence
+
+The reference is the working myPword tree, including the pending JSON changes. Do not rebuild it for these tests.
+
+1. **Library.** pWordLib.dat.pNode is a WinForms TreeNode with distinct key, label and Tag, inline attributes, prefix/suffix mappings, ordered children, clone, find, change flags and a single active operator. MasterNodesMgr navigates named roots. The separate Interfaces and Implementations folders contain the framework-independent node contracts and demonstration classes. Their tests live in pWordLib.InterfaceTests. OpNodeCore duplicates much of that API using a different namespace.
+2. **Evaluation.** Check Sum, Subtract (from zero), Multiply, Divide, Sin, Cos and Tan (product over children, radians). Check Min, Max and Average from the statistics folder separately. The old Average calculates a mean but assigns the total.
+3. **Interchange.** Review myPword.PWordJson, OpNodeTest2 JSON cases, pNodeTests and the old XML recursion. JSON uses ordered names, attributes, namespace data and repeated children. JSON rough uses Json.NET over XML. A .pwd holds named master trees in a .NET Framework object stream. Distinguish data interchange from full document storage.
+4. **Desktop.** LeftRight and myPword supply master navigation, name/value editing, tree actions and shortcuts, attachments, metadata, operation menus, search, sorting, undo, pin/visibility, export reopening, file dialogs, commands and preferences. OpNodeTest2 also contains selector mocks and a placeholder. Some legacy menu entries have no finished implementation.
+5. **Isolation.** Keep registry/configuration services, global keyboard hooks, legacy binary activation and automatic writes to the last file out of the new app. Review platform-specific alternatives separately. No changes to the old solutions or project files are needed.

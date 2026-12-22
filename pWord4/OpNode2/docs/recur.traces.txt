@@ -1,0 +1,34 @@
+recur trace-id pword.interchange.order --scope 'main.**' --format full
+trace-id 'pword.interchange.order' -> 6 role sites in 5 files
+.\lib\main.opnode.json.cs:61:[produce]         // publish: pword.interchange.order
+.\lib\main.opnode.json.cs:107:[consume]         // consumer: pword.interchange.order
+.\src\main.opnode.app.files.cs:144:[consume]     // consumer: pword.interchange.order
+.\tests\main.opnode.app.files.test.cs:48:[trigger]     // register: pword.interchange.order
+.\tests\main.opnode.json.compatibility.test.cs:10:[trigger]     // register: pword.interchange.order
+.\tests\main.opnode.json.test.cs:53:[trigger]         // register: pword.interchange.order
+
+recur trace-id pword.storage.masters --scope 'main.**' --format full
+trace-id 'pword.storage.masters' -> 4 role sites in 4 files
+.\lib\main.opnode.document.pwd.cs:5:[consume] // consumer: pword.storage.masters
+.\lib\main.opnode.document.pwd.writer.cs:7:[produce]     // publish: pword.storage.masters
+.\tests\main.opnode.document.pwd.test.cs:11:[trigger]     // register: pword.storage.masters
+.\tests\main.opnode.document.pwd.writer.test.cs:10:[trigger]     // register: pword.storage.masters
+
+recur trace-id pword.evaluation.children --scope 'main.**' --format full
+trace-id 'pword.evaluation.children' -> 5 role sites in 5 files
+.\lib\main.opnode.node.math.cs:16:[produce]     // publish: pword.evaluation.children
+.\src\main.opnode.app.edit.cs:79:[consume]             // consumer: pword.evaluation.children
+.\tests\main.opnode.app.menu.minus.test.cs:10:[trigger]     // register: pword.evaluation.children
+.\tests\main.opnode.app.menu.test.cs:10:[trigger]     // register: pword.evaluation.children
+.\tests\main.opnode.node.math.compatibility.test.cs:10:[trigger]     // register: pword.evaluation.children
+
+recur trace-id pword.protection.portable --scope 'main.**' --format full
+trace-id 'pword.protection.portable' -> 7 role sites in 5 files
+.\lib\main.opnode.document.protection.cs:5:[define] // defines: pword.protection.portable
+.\lib\main.opnode.document.protection.cs:32:[produce]     // publish: pword.protection.portable
+.\lib\main.opnode.document.protection.cs:60:[consume]     // consumer: pword.protection.portable
+.\lib\main.opnode.document.recovery.cs:21:[consume]     // consumer: pword.protection.portable
+.\src\main.opnode.app.passphrase.cs:5:[consume] // consumer: pword.protection.portable
+.\tests\main.opnode.app.autosave.test.cs:19:[trigger]     // register: pword.protection.portable
+.\tests\main.opnode.document.protection.test.cs:11:[trigger]     // register: pword.protection.portable
+

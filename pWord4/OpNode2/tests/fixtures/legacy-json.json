@@ -1,0 +1,58 @@
+[
+  {
+    "input": "{'root':{'@id':'42','#text':'A','item':['B','',null],'other':'C','#order':['item','other','item','item']}}",
+    "attachment": false,
+    "clean": "{\r\n  \"root\": {\r\n    \"@id\": \"42\",\r\n    \"#text\": \"A\",\r\n    \"item\": [\r\n      \"B\",\r\n      \"\",\r\n      null\r\n    ],\r\n    \"other\": \"C\",\r\n    \"#order\": [\r\n      \"item\",\r\n      \"other\",\r\n      \"item\",\r\n      \"item\"\r\n    ]\r\n  }\r\n}",
+    "cleanBack": "{\r\n  \"root\": {\r\n    \"@id\": \"42\",\r\n    \"#text\": \"A\",\r\n    \"item\": [\r\n      \"B\",\r\n      \"\",\r\n      null\r\n    ],\r\n    \"other\": \"C\",\r\n    \"#order\": [\r\n      \"item\",\r\n      \"other\",\r\n      \"item\",\r\n      \"item\"\r\n    ]\r\n  }\r\n}",
+    "rough": "{\r\n  \"?xml\": {\r\n    \"@version\": \"1.0\",\r\n    \"@standalone\": \"yes\"\r\n  },\r\n  \"root\": {\r\n    \"@id\": \"42\",\r\n    \"#text\": \"A\",\r\n    \"item\": [\r\n      \"B\",\r\n      \"\",\r\n      \"\"\r\n    ],\r\n    \"other\": \"C\"\r\n  }\r\n}",
+    "roughBack": "{\r\n  \"root\": {\r\n    \"@id\": \"42\",\r\n    \"#text\": \"A\",\r\n    \"item\": [\r\n      \"B\",\r\n      null,\r\n      null\r\n    ],\r\n    \"other\": \"C\"\r\n  }\r\n}"
+  },
+  {
+    "input": "{'?xml':{'@version':'1.0'},'MASTER':{'#text':'MASTER','life':{'#text':'','name':'life','0key':{'#text':'','name':'0key','path':''},'path':'end'}}}",
+    "attachment": false,
+    "clean": "{\r\n  \"life\": {\r\n    \"name\": \"life\",\r\n    \"0key\": {\r\n      \"name\": \"0key\",\r\n      \"path\": null\r\n    },\r\n    \"path\": \"end\"\r\n  }\r\n}",
+    "cleanBack": "{\r\n  \"life\": {\r\n    \"name\": \"life\",\r\n    \"0key\": {\r\n      \"name\": \"0key\",\r\n      \"path\": null\r\n    },\r\n    \"path\": \"end\"\r\n  }\r\n}",
+    "rough": "{\r\n  \"?xml\": {\r\n    \"@version\": \"1.0\",\r\n    \"@standalone\": \"yes\"\r\n  },\r\n  \"MASTER\": {\r\n    \"#text\": \"MASTER\",\r\n    \"life\": {\r\n      \"#text\": \"\",\r\n      \"name\": \"life\",\r\n      \"0key\": {\r\n        \"#text\": \"\",\r\n        \"name\": \"0key\",\r\n        \"path\": \"\"\r\n      },\r\n      \"path\": \"end\"\r\n    }\r\n  }\r\n}",
+    "roughBack": "{\r\n  \"life\": {\r\n    \"name\": \"life\",\r\n    \"0key\": {\r\n      \"name\": \"0key\",\r\n      \"path\": null\r\n    },\r\n    \"path\": \"end\"\r\n  }\r\n}"
+  },
+  {
+    "input": "{'?xml':{'@version':'1.0'},'root':{'item':'A','other':'B','item':'C'}}",
+    "attachment": false,
+    "clean": "{\r\n  \"root\": {\r\n    \"item\": [\r\n      \"A\",\r\n      \"C\"\r\n    ],\r\n    \"other\": \"B\",\r\n    \"#order\": [\r\n      \"item\",\r\n      \"other\",\r\n      \"item\"\r\n    ]\r\n  }\r\n}",
+    "cleanBack": "{\r\n  \"root\": {\r\n    \"item\": [\r\n      \"A\",\r\n      \"C\"\r\n    ],\r\n    \"other\": \"B\",\r\n    \"#order\": [\r\n      \"item\",\r\n      \"other\",\r\n      \"item\"\r\n    ]\r\n  }\r\n}",
+    "rough": "{\r\n  \"?xml\": {\r\n    \"@version\": \"1.0\",\r\n    \"@standalone\": \"yes\"\r\n  },\r\n  \"root\": {\r\n    \"#text\": \"\",\r\n    \"item\": [\r\n      \"A\",\r\n      \"C\"\r\n    ],\r\n    \"other\": \"B\"\r\n  }\r\n}",
+    "roughBack": "{\r\n  \"root\": {\r\n    \"item\": [\r\n      \"A\",\r\n      \"C\"\r\n    ],\r\n    \"other\": \"B\"\r\n  }\r\n}"
+  },
+  {
+    "input": "{'site':{'path':'2026-01-01T01:02:03Z','link':'https://example.invalid','blank':'','missing':null,'spaces':'  ','memo':'é雪'}}",
+    "attachment": false,
+    "clean": "{\r\n  \"site\": {\r\n    \"path\": \"2026-01-01T01:02:03Z\",\r\n    \"link\": \"https://example.invalid\",\r\n    \"blank\": \"\",\r\n    \"missing\": null,\r\n    \"spaces\": \"  \",\r\n    \"memo\": \"é雪\"\r\n  }\r\n}",
+    "cleanBack": "{\r\n  \"site\": {\r\n    \"path\": \"2026-01-01T01:02:03Z\",\r\n    \"link\": \"https://example.invalid\",\r\n    \"blank\": \"\",\r\n    \"missing\": null,\r\n    \"spaces\": \"  \",\r\n    \"memo\": \"é雪\"\r\n  }\r\n}",
+    "rough": "{\r\n  \"?xml\": {\r\n    \"@version\": \"1.0\",\r\n    \"@standalone\": \"yes\"\r\n  },\r\n  \"site\": {\r\n    \"#text\": \"\",\r\n    \"path\": \"2026-01-01T01:02:03Z\",\r\n    \"link\": \"https://example.invalid\",\r\n    \"blank\": \"\",\r\n    \"missing\": \"\",\r\n    \"spaces\": \"  \",\r\n    \"memo\": \"é雪\"\r\n  }\r\n}",
+    "roughBack": "{\r\n  \"site\": {\r\n    \"path\": \"2026-01-01T01:02:03Z\",\r\n    \"link\": \"https://example.invalid\",\r\n    \"blank\": null,\r\n    \"missing\": null,\r\n    \"spaces\": \"  \",\r\n    \"memo\": \"é雪\"\r\n  }\r\n}"
+  },
+  {
+    "input": "{'r':{'x':{'#namespace':{'Prefix':'ns','URI_PREFIX':'urn:test'},'#text':'A'}}}",
+    "attachment": false,
+    "clean": "{\r\n  \"r\": {\r\n    \"x\": {\r\n      \"#namespace\": {\r\n        \"Prefix\": \"ns\",\r\n        \"Suffix\": null,\r\n        \"URI_PREFIX\": \"urn:test\",\r\n        \"URI_SUFFIX\": null\r\n      },\r\n      \"#text\": \"A\"\r\n    }\r\n  }\r\n}",
+    "cleanBack": "{\r\n  \"r\": {\r\n    \"x\": {\r\n      \"#namespace\": {\r\n        \"Prefix\": \"ns\",\r\n        \"Suffix\": null,\r\n        \"URI_PREFIX\": \"urn:test\",\r\n        \"URI_SUFFIX\": null\r\n      },\r\n      \"#text\": \"A\"\r\n    }\r\n  }\r\n}",
+    "rough": "{\r\n  \"?xml\": {\r\n    \"@version\": \"1.0\",\r\n    \"@standalone\": \"yes\"\r\n  },\r\n  \"r\": {\r\n    \"#text\": \"\",\r\n    \"x\": \"A\"\r\n  }\r\n}",
+    "roughBack": "{\r\n  \"r\": {\r\n    \"x\": \"A\"\r\n  }\r\n}"
+  },
+  {
+    "input": "{'r':{'\\\\#text':'A','\\\\@attr':'B','\\\\?xml':'C'}}",
+    "attachment": false,
+    "clean": "{\r\n  \"r\": {\r\n    \"\\\\#text\": \"A\",\r\n    \"\\\\@attr\": \"B\",\r\n    \"\\\\?xml\": \"C\"\r\n  }\r\n}",
+    "cleanBack": "{\r\n  \"r\": {\r\n    \"\\\\#text\": \"A\",\r\n    \"\\\\@attr\": \"B\",\r\n    \"\\\\?xml\": \"C\"\r\n  }\r\n}",
+    "rough": null,
+    "roughBack": null
+  },
+  {
+    "input": "{'r':{'item':'test'}}",
+    "attachment": true,
+    "clean": "{\r\n  \"r\": {\r\n    \"item\": \"AP8s\"\r\n  }\r\n}",
+    "cleanBack": "{\r\n  \"r\": {\r\n    \"item\": \"AP8s\"\r\n  }\r\n}",
+    "rough": null,
+    "roughBack": null
+  }
+]

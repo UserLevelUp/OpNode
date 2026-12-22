@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/OpNode2.csproj" />
+  <Project Path="lib/OpNode2Lib.csproj" />
+  <Project Path="tests/OpNode2.Tests.csproj" />
+</Solution>

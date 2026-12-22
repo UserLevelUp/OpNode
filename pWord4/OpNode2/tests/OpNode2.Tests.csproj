@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+    <!-- The default shortened marker includes two consecutive dots, an empty Recur segment. -->
+    <MSBuildCopyMarkerName>OpNode2.Tests.Up2Date</MSBuildCopyMarkerName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="fixtures/*" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="fixtures/documentation.pwd" Condition="'$(SyntheticOnly)' == 'true'" CopyToOutputDirectory="Never" />
+    <ProjectReference Include="../src/OpNode2.csproj" />
+    <ProjectReference Include="../lib/OpNode2Lib.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="MSTest.TestAdapter" Version="3.6.4" />
+    <PackageReference Include="MSTest.TestFramework" Version="3.6.4" />
+  </ItemGroup>
+</Project>

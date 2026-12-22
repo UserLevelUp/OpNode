@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ApplicationIcon>icons/PW.ico</ApplicationIcon>
+    <OutputType>WinExe</OutputType>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="icons/*.ico" />
+    <ProjectReference Include="../lib/OpNode2Lib.csproj" />
+    <InternalsVisibleTo Include="OpNode2.Tests" />
+  </ItemGroup>
+</Project>
